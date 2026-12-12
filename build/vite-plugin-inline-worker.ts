@@ -42,7 +42,9 @@ export function inlineWorkerPlugin(): Plugin {
       ].join('\n');
 
       return {
-        code: code.replace(workerSetupPattern, replacement),
+        // A replacer function stops replace() from expanding `$&` and `` $` ``,
+        // which the pdf.js v6 worker source contains.
+        code: code.replace(workerSetupPattern, () => replacement),
         map: null,
       };
     },
