@@ -83,6 +83,23 @@ test.describe('CDN Build', () => {
     expect(iife).toContain('createObjectURL');
   });
 
+  test('inlined worker keeps `$&` sequences verbatim', async () => {
+    // String.replace expands `$&` in a replacement string, which corrupted the
+    // worker. pdf.js can fall back to a main-thread worker, so render tests miss it.
+    const worker = readFileSync(
+      resolve(ROOT, 'node_modules/pdfjs-dist/build/pdf.worker.mjs'),
+      'utf-8',
+    );
+    const snippets = [...worker.matchAll(/\$&/g)]
+      .map(m => worker.slice(Math.max(0, m.index - 4), m.index + 12))
+      .filter(s => !/[\\`\n]|\$\{/.test(s));
+    expect(snippets.length).toBeGreaterThan(0);
+    for (const bundle of ['pdflight.iife.js', 'pdflight.js']) {
+      const code = readFileSync(resolve(DIST_CDN, bundle), 'utf-8');
+      for (const snippet of snippets) expect(code, bundle).toContain(snippet);
+    }
+  });
+
   test('loads PDF via IIFE bundle and renders', async ({ page }) => {
     await page.goto(`http://localhost:${CDN_PORT}/example.html`);
 

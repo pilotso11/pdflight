@@ -145,7 +145,7 @@
 
     async function loadPdf(url) {
       if (!pdfCache[url]) {
-        pdfCache[url] = await pdfjsLib.getDocument(url).promise;
+        pdfCache[url] = await pdfjsLib.getDocument({ url }).promise;
       }
       return pdfCache[url];
     }

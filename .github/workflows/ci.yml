@@ -28,6 +28,10 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
+      # The library build otherwise runs only in publish.yml, after a tag is pushed.
+      - name: Build library
+        run: bun run build
+
   unit-tests:
     runs-on: ubuntu-latest
     steps:
