@@ -7,8 +7,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    # The default of 5 can fill up with the two groups plus a few majors and
-    # stop new update PRs.
+    # The limit is per ecosystem. The default of 5 can fill up with the two
+    # groups plus a few majors and stop new update PRs.
     open-pull-requests-limit: 10
     groups:
       production-minor-and-patch:
@@ -38,6 +38,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 10
     groups:
       actions-minor-and-patch:
         patterns: ["*"]
