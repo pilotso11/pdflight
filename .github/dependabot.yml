@@ -1,9 +1,5 @@
-# Consolidate updates into fewer PRs:
-# - minor/patch updates land in one weekly PR for production deps and one
-#   for development deps
-# - major updates stay as individual PRs (breaking-change risk)
-# - TypeScript minor and major updates are ignored until typescript-eslint
-#   supports them (see the ignore rule below)
+# Group minor and patch updates to cut PR noise. Major updates are left out
+# of every group so each one gets its own PR (breaking-change risk).
 
 version: 2
 updates:
@@ -23,12 +19,13 @@ updates:
           - "minor"
           - "patch"
     ignore:
-      # @typescript-eslint caps its TypeScript peer range. The locked 8.56.1
-      # allows ">=4.8.4 <6.0.0", so the current TypeScript 6.0.x is already
-      # outside it. The latest release (8.77.0) allows ">=4.8.4 <6.1.0", so a
-      # TypeScript 6.1 minor or a 7.x major would break lint. Patch updates
-      # within 6.0.x stay allowed. Remove this rule once the typescript-eslint
-      # peer range includes the newer TypeScript version.
+      # @typescript-eslint caps its TypeScript peer range. As of Dec 2026, the
+      # locked 8.56.1 allows ">=4.8.4 <6.0.0", so the current TypeScript 6.0.x
+      # is already outside it. The latest release (8.77.0) allows
+      # ">=4.8.4 <6.1.0", so a TypeScript 6.1 minor or a 7.x major would break
+      # lint. Patch updates within 6.0.x stay allowed. Remove this rule once
+      # the @typescript-eslint peer range in bun.lock includes the newer
+      # TypeScript version.
       - dependency-name: "typescript"
         update-types:
           - "version-update:semver-major"
@@ -39,5 +36,8 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      all-actions:
+      actions-minor-and-patch:
         patterns: ["*"]
+        update-types:
+          - "minor"
+          - "patch"
