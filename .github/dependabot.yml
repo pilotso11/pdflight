@@ -7,7 +7,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    # The limit is per ecosystem. The default of 5 can fill up with the two
+    # The limit is per update entry. The default of 5 can fill up with the two
     # groups plus a few majors and stop new update PRs.
     open-pull-requests-limit: 10
     groups:
@@ -25,10 +25,12 @@ updates:
       # @typescript-eslint caps its TypeScript peer range. As of Dec 2026, the
       # locked 8.56.1 allows ">=4.8.4 <6.0.0", so the current TypeScript 6.0.x
       # is already outside it. The latest release (8.77.0) allows
-      # ">=4.8.4 <6.1.0", so a TypeScript 6.1 minor or a 7.x major would break
-      # lint. Patch updates within 6.0.x stay allowed. Remove this rule once
-      # the @typescript-eslint peer range in bun.lock includes the newer
-      # TypeScript version.
+      # ">=4.8.4 <6.1.0", so even after that upgrade a TypeScript 6.1 minor or
+      # 7.x major would be unsupported. typescript-estree only warns on an
+      # unsupported version, but it can fail to parse syntax the newer
+      # TypeScript adds. Patch updates within 6.0.x stay allowed. Remove this
+      # rule once the @typescript-eslint peer range in bun.lock includes the
+      # newer TypeScript version.
       - dependency-name: "typescript"
         update-types:
           - "version-update:semver-major"
