@@ -63,7 +63,7 @@ jobs:
           mkdir -p dist-demo/tests/fixtures
           cp tests/fixtures/*.pdf dist-demo/tests/fixtures/
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v3
         with:
